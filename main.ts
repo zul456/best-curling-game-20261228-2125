@@ -20,6 +20,9 @@ import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
 const entryTitle = 'MIRAGE HOUSE — Salt-Flat Curling at Copper Dusk';
+// MIRAGE HOUSE entrypoint: hands the salt-flat curling game in game/ plus its four
+// copper-dusk screenshots to the dossier builder below; nothing else runs at import time.
+const entrySlug = 'best-curling-game-20261228-2125';
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
@@ -44,7 +47,7 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
-  console.log(`${entryTitle}: dossier written to ${join(out, 'dossier.json')}`);
+  console.log(`${entryTitle} (${entrySlug}): dossier written to ${join(out, 'dossier.json')}`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
